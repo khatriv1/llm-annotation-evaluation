@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Text to label and a rubric go into a prompting technique. The LLM label is compared with the human label to get agreement metrics per technique.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#57606a"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="298" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <g fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)">
+    <path d="M190 82 H222 V130 H248"/>
+    <path d="M190 218 H222 V170 H248"/>
+    <path d="M424 150 H460 V82 H486"/>
+    <path d="M638 82 H674 V130 H700"/>
+    <path d="M638 218 H674 V170 H700"/>
+  </g>
+  <g fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5">
+    <rect x="30" y="50" width="160" height="64" rx="8"/>
+    <rect x="30" y="186" width="160" height="64" rx="8"/>
+    <rect x="488" y="186" width="150" height="64" rx="8"/>
+  </g>
+  <g fill="#ddf4ff" stroke="#0969da" stroke-width="1.5">
+    <rect x="250" y="112" width="174" height="76" rx="8"/>
+    <rect x="488" y="50" width="150" height="64" rx="8"/>
+  </g>
+  <rect x="702" y="106" width="228" height="88" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+  <g fill="#1f2328" font-size="17" text-anchor="middle">
+    <text x="110" y="88">Text to label</text>
+    <text x="110" y="213">Rubric and</text><text x="110" y="234">examples</text>
+    <text x="337" y="145">Prompting</text><text x="337" y="167">technique</text>
+    <text x="563" y="88">LLM label</text>
+    <text x="563" y="224">Human label</text>
+    <text x="816" y="145">Agreement metrics</text><text x="816" y="167">for each technique</text>
+  </g>
+</svg>

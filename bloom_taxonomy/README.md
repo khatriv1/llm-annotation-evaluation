@@ -34,9 +34,9 @@ Unlike traditional single-label classification, this system:
 ## Directory Structure
 
 ```
-bloom_taxonomy_evaluation/
-├── data/
-│   └── sample_full.csv        
+bloom_taxonomy/
+├── data/                      # not included
+│   └── sample_full.csv
 ├── prompting/
 │   ├── zero_shot.py          
 │   ├── cot.py                
@@ -61,8 +61,8 @@ bloom_taxonomy_evaluation/
 │   ├── evaluate_rephrase_respond.py 
 │   ├── evaluate_self_consistency.py 
 │   └── evaluate_take_step_back.py   
-├── results/                   
-├── config.py                 
+├── results/                   # created when you run the code
+├── config_example.py          # copy to config.py
 ├── main.py                  
 └── requirements.txt           
 ```
@@ -138,7 +138,7 @@ The project uses **5 key metrics**:
 4. **Intraclass Correlation (ICC)**: Pattern correlation between human and AI
 
 ### Binary Classification Metric:
-5. **Binary Accuracy**: Percentage of times AI matches humans on ALL 6 category decisions
+5. **Binary Accuracy**: Percentage of the yes or no decisions (6 per learning outcome) where the AI matches the humans
 
 ### Per-Category Metrics:
 - **Precision**: When AI says category applies, how often is it correct?
@@ -173,19 +173,12 @@ Results are saved in timestamped directories containing:
 
 ## Requirements
 
-- Python 3.7+
+- Python 3.10 or newer (tested with 3.12)
 - OpenAI API key with GPT-3.5 access
 - Required packages: numpy, pandas, matplotlib, seaborn, scikit-learn, scipy, krippendorff, openai
 
-## Performance Expectations
+## Sample Sizes
 
-### Good Performance Ranges:
-- **Binary Accuracy**: 70-90%
-- **Primary Accuracy**: 75-85%
-- **Cohen's Kappa**: 0.6-0.8
-- **F1 Scores**: 0.7-0.9 per category
-
-### Dataset Recommendations:
 - **Testing**: 50-100 outcomes for quick evaluation
 - **Research**: 500+ outcomes for reliable statistics
 - **Full Evaluation**: All 21,380 outcomes for comprehensive analysis

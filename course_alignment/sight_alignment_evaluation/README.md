@@ -32,7 +32,7 @@ The project classifies YouTube comments from math education videos into 9 catego
 ```
 sight_alignment_evaluation/
 ├── data/
-│   └── sample_dataset.csv      # SIGHT dataset with YouTube comments
+│   └── sample_dataset.csv      # SIGHT dataset with YouTube comments (not included)
 ├── prompting/
 │   ├── zero_shot.py           # Zero-shot prompting
 │   ├── cot.py                 # Chain of Thought
@@ -58,7 +58,7 @@ sight_alignment_evaluation/
 │   ├── evaluate_self_consistency.py
 │   └── evaluate_take_step_back.py
 ├── results/                   # Generated results directory
-├── config.py                  # Configuration and API keys
+├── config_example_sight.py    # Example settings, copy to config.py
 ├── main.py                    # Main evaluation script
 └── requirements.txt           # Python dependencies
 ```
@@ -68,8 +68,7 @@ sight_alignment_evaluation/
 1. Clone the repository:
 ```bash
 git clone https://github.com/khatriv1/llm-annotation-evaluation.git
-cd llm-annotation-evaluation/course_alignment
-cd sight_alignment_evaluation
+cd llm-annotation-evaluation/course_alignment/sight_alignment_evaluation
 ```
 
 2. Create and activate a virtual environment:
@@ -78,12 +77,12 @@ python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-3. Install required packages:
+3. Install required packages. The versions are pinned, so use Python 3.10 or 3.11:
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Configure your OpenAI API key:
+4. Copy the example settings and add your OpenAI API key:
 ```bash
 cp config_example_sight.py config.py
 ```
@@ -153,7 +152,7 @@ Results are saved in timestamped directories containing:
 
 ## Citation
 
-<!-- If using the SIGHT dataset, please cite:```-->
+
 ```
 SIGHT: A Large Annotated Dataset on Student Insights Gathered from Higher Education Transcripts
 
@@ -170,4 +169,3 @@ SIGHT: A Large Annotated Dataset on Student Insights Gathered from Higher Educat
 }
 ```
 Additional Note: The SIGHT dataset is intended for research purposes only to promote better understanding of effective pedagogy and student feedback. It follows MIT's Creative Commons License and should not be used for commercial purposes.
-

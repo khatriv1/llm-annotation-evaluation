@@ -19,7 +19,7 @@ A comprehensive evaluation and optimization framework for classifying teacher pe
 * [Installation](#installation)
 * [Dataset Structure](#dataset-structure)
 * [Usage Guide](#usage-guide)
-* [Results & Comparison](#results--comparison)
+* [Evaluation](#evaluation)
 
 ---
 
@@ -43,12 +43,12 @@ This project evaluates and optimizes different approaches for classifying **teac
 ## Project Structure
 
 ```text
-mathdial_evaluation/
-├── data/
-│   ├── hold_out150.csv                    # Test dataset (150 conversations)
-│   ├── active_prompting_pool_20.csv       # Active prompting pool (30 conversations)
-│   ├── apo_training_100.csv              # APO optimization set (100 conversations)
-│   └── dspy_300.csv                       # DSPy training set (557 utterances)
+mathdial/
+├── data/                                  # not included, see Dataset Structure
+│   ├── hold_out150.csv                    # Test set (150 teacher utterances)
+│   ├── active_prompting_pool_20.csv       # Active prompting pool (20 teacher utterances)
+│   ├── apo_training_100.csv               # APO optimization set (100 teacher utterances)
+│   └── dspy_300.csv                       # DSPy training set (300 teacher utterances)
 │
 ├── prompting/
 │   ├── zero_shot.py                       # Direct classification
@@ -72,7 +72,7 @@ mathdial_evaluation/
 ├── apo_optimization/                       # APO SYSTEM
 │   ├── mathdial_apo_system.py            # Core APO rubric optimizer
 │   ├── run_apo.py                        # Automated APO runner
-│   ├── config.py                         # APO configuration
+│   ├── config_example.py                 # Copy to config.py (APO settings)
 │   ├── apo_copies/                       # Generated during runtime
 │   │   ├── prompting/                    # Modified prompting copies
 │   │   └── utils/                        # Modified rubric files
@@ -93,7 +93,7 @@ mathdial_evaluation/
 │       └── dspy_mathdial_*_chart.png
 │
 ├── results/                               # Main output directory
-├── config.py                              # Global configuration
+├── config_example.py                      # Copy to config.py (main settings)
 ├── main.py                                # Main baseline evaluation script
 ├── requirements.txt                       # Python dependencies
 └── README.md                              # This file
@@ -120,8 +120,8 @@ Traditional prompting techniques for classification using predefined rubrics.
 **Key Features:**
 - Generates 5 rubric variations automatically
 - Tests each variation with all 5 prompting techniques
-- Uses 100 samples from `apo_training_100.csv` for optimization
-- Preserves `holdout_150.csv` for final testing
+- Uses the 100 teacher utterances in `apo_training_100.csv` for optimization
+- Preserves `hold_out150.csv` for final testing
 - Creates modified copies in `apo_copies/` during runtime
 
 **APO Process:**
@@ -145,7 +145,7 @@ Traditional prompting techniques for classification using predefined rubrics.
 1. Load training examples from `dspy_300.csv`
 2. Learn patterns using BootstrapFewShot optimization
 3. Generate reasoning chains for classification
-4. Test on `holdout_150.csv`
+4. Test on `hold_out150.csv`
 
 ---
 
@@ -153,7 +153,7 @@ Traditional prompting techniques for classification using predefined rubrics.
 
 ### Prerequisites
 
-* Python **3.7+**
+* Python **3.10 or newer** (tested with 3.12)
 * OpenAI API key with GPT-3.5/GPT-4/GPT-5 access
 * **8 GB** RAM minimum
 
@@ -171,30 +171,25 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
-# For DSPy implementation
-pip install dspy-ai
-
-# Configure API key
-# Edit config.py with your OpenAI API key
+# Create the settings files, then add your OpenAI API key to both
+cp config_example.py config.py
+cp apo_optimization/config_example.py apo_optimization/config.py   # only for APO
 ```
 
 ---
 
 ## Dataset Structure
 
-```
-data/
-├── apo_training_100.csv           # APO optimization set (100 conversations)
-├── hold_out150.csv                # Test set (150 conversations)
-├── active_prompting_pool_20.csv   # Active prompting examples
-└── dspy_300.csv                   # DSPy training set (557 utterances)
-```
+The data files are not included in this repository. The scripts expect these files:
 
-**Data Split:**
-- APO uses `apo_training_100.csv` for optimization
-- DSPy uses `dspy_300.csv` for training
-- Both test on `hold_out150.csv`
-- Active prompting uses separate `active_prompting_pool_20.csv`
+| File in `data/` | Used for | Teacher utterances | Conversations |
+|---|---|---|---|
+| `hold_out150.csv` | Test set | 150 | 24 |
+| `apo_training_100.csv` | APO optimization | 100 | 17 |
+| `dspy_300.csv` | DSPy training | 300 | 52 |
+| `active_prompting_pool_20.csv` | Active prompting examples | 20 | 4 |
+
+Each row is one conversation turn, in the format `Teacher: (move)text` or `<student name>: text`. The main columns are `qid`, `question`, `student_incorrect_solution`, `student_profile` and `conversation`.
 
 ---
 
@@ -255,29 +250,9 @@ python run_dspy_mathdial_gpt5.py --clear-cache
 
 ---
 
-## Results & Comparison
+## Evaluation
 
-### Performance Overview
-
-| Approach | Best Accuracy | Key Advantage | Time Required |
-|----------|--------------|---------------|---------------|
-| **Baseline** | ~45-55% | Simple, interpretable | Minutes |
-| **APO Optimized** | ~55-65% | Improved rubric definitions | 2-3 hours |
-| **DSPy GPT-3.5** | ~60-70% | Learns from data | 30-60 minutes |
-| **DSPy GPT-5** | ~70-80% | Advanced reasoning | 1-2 hours |
-
-### Key Insights
-
-**APO Optimization:**
-- Generates context-aware rubric variations
-- Best for improving existing classification systems
-- Maintains interpretability while boosting accuracy
-
-**DSPy Implementation:**
-- No predefined rubrics needed
-- Learns directly from conversation patterns
-- Scales well with more training data
-- GPT-5 shows significant improvement over GPT-3.5
+The scripts save all scores in the `results/` folders. Baseline and DSPy scores use the same test set, `hold_out150.csv`. The scores printed during APO use the APO optimization set.
 
 ### Evaluation Metrics
 
@@ -325,12 +300,9 @@ context: "Student just provided an answer"
 
 ### Model Selection
 
-```python
-# config.py
-MODEL_NAME = "gpt-3.5-turbo"  # Baseline
-MODEL_NAME = "gpt-4"           # Better accuracy  
-MODEL_NAME = "gpt-5"           # Best reasoning (DSPy)
-```
+- Baseline techniques: `MODEL_ID` in `config.py`
+- APO: `MODEL_NAME` in `apo_optimization/config.py`
+- DSPy: GPT-3.5 in `dspy_mathdial_classifier.py`, GPT-5 in `dspy_mathdial_classifier_gpt5.py`
 
 ### Sample Sizes
 
@@ -343,7 +315,7 @@ MODEL_NAME = "gpt-5"           # Best reasoning (DSPy)
 
 | Issue | Solution |
 |-------|----------|
-| API rate limits | Increase `SLEEP_TIME` in config.py |
+| `No module named config` | Copy `config_example.py` to `config.py` |
 | DSPy cache issues | Run with `--clear-cache` flag |
 | Memory errors | Reduce sample size |
 | Missing data files | Check `data/` folder contents |
@@ -360,12 +332,3 @@ MODEL_NAME = "gpt-5"           # Best reasoning (DSPy)
   year={2023}
 }
 ```
-
----
-
-## Contact
-
-For questions about:
-- **APO implementation**: See `apo_optimization/README_APO.md`
-- **DSPy implementation**: See `dspy_implementation/README_DSPY.md`
-- **General issues**: Open a GitHub issue

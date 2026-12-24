@@ -1,6 +1,6 @@
 # GoEmotions Multi-Label Emotion Classification Evaluation
 
-This project evaluates different prompting techniques for classifying emotions in Reddit comments using the GoEmotions dataset. It compares nine advanced LLM prompting strategies to determine which best matches human expert emotion annotations in multi-label emotion classification.
+This project evaluates different prompting techniques for classifying emotions in Reddit comments using the GoEmotions dataset. It compares nine advanced LLM prompting strategies to determine which best matches human emotion annotations in multi-label emotion classification.
 
 ## Project Overview
 
@@ -12,7 +12,7 @@ The project classifies Reddit comments into 28 fine-grained emotion categories:
 
 ### Multi-Label Classification Approach
 The system uses multi-label classification where:
-- **Human experts** provide binary labels (1/0) for each of the 28 emotions
+- **Human annotators** provide binary labels (1/0) for each of the 28 emotions
 - **AI models** predict emotion lists for each comment
 - **Fair comparison** between human and AI emotion sets
 - **Multiple emotions** per comment are supported (e.g., joy + excitement + optimism)
@@ -32,9 +32,10 @@ The system uses multi-label classification where:
 ## Directory Structure
 
 ```
-goemotions_evaluation/
-├── data/
-│   └── goemotions_1.csv       
+go_emotions/
+├── data/                          # not included
+│   ├── goemotions_1.csv
+│   └── active_prompting_pool_90.csv
 ├── prompting/
 │   ├── zero_shot.py           
 │   ├── cot.py                 
@@ -59,10 +60,12 @@ goemotions_evaluation/
 │   ├── evaluate_rephrase_respond.py
 │   ├── evaluate_self_consistency.py
 │   └── evaluate_take_step_back.py
-├── results/                   
-├── config.py                  
-├── main.py                    
-└── requirements.txt           
+├── apo_optimization/              # automatic prompt optimization of the rubric
+├── dspy_implementation/           # DSPy version of the task
+├── results/                       # created when you run the code
+├── config_example_goemotion.py    # copy to config.py
+├── main.py
+└── requirements.txt
 ```
 
 ## Setup Instructions
@@ -84,12 +87,12 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-4. Configure your OpenAI API key in `config.py`:
-```python
-OPENAI_API_KEY = "your-api-key-here"
+4. Copy the example settings and add your OpenAI API key:
+```bash
+cp config_example_goemotion.py config.py
 ```
 
-5. Ensure the GoEmotions dataset is in the data directory as `goemotions_1.csv`.
+5. Put the GoEmotions dataset in the `data` folder as `goemotions_1.csv`. Active prompting also needs a small labeled pool, `active_prompting_pool_90.csv`, with the same columns.
 
 ## Usage
 
@@ -109,7 +112,7 @@ python evaluation/evaluate_zero_shot.py
 
 ## Dataset Format
 
-The GoEmotions dataset contains Reddit comments with expert emotion annotations. Each comment can express multiple emotions simultaneously. The data loader:
+The GoEmotions dataset contains Reddit comments with human emotion annotations. Each comment can express multiple emotions simultaneously. The data loader:
 - Processes binary emotion labels (0/1) for 28 emotions
 - Converts labels to emotion lists for multi-label classification
 - Handles multi-label evaluation metrics
@@ -151,7 +154,7 @@ Results are saved in timestamped directories containing:
 
 ## Requirements
 
-- Python 3.7+
+- Python 3.10 or newer (tested with 3.12)
 - OpenAI API key with GPT-3.5 access
 - Required packages: numpy, pandas, matplotlib, seaborn, scikit-learn, scipy, krippendorff, openai
 

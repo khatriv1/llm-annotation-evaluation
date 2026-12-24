@@ -21,8 +21,8 @@ Each technique is evaluated on how well it matches human expert ratings of cours
 ## Directory Structure
 
 ```
-course_alignment_evaluation/
-├── data/
+course_alignment/
+├── data/                          # not included
 │   └── human-score.csv
 ├── prompting/
 │   ├── zero_shot.py
@@ -56,9 +56,9 @@ course_alignment_evaluation/
 │   │   ├── sight_rubric.py       # 9 category definitions
 │   │   └── metrics.py            # Evaluation metrics
 │   ├── evaluation/               # Evaluation scripts for each technique
-│   ├── config.py
+│   ├── config_example_sight.py   # Copy to config.py
 │   └── main.py
-├── config.py
+├── config_example.py             # Copy to config.py
 ├── main.py
 ├── requirements.txt
 └── README.md                     # This file
@@ -84,18 +84,20 @@ python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-3. Install required packages:
+3. Install required packages. The versions are pinned, so use Python 3.10 or 3.11:
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Set up your OpenAI API key in config.py:
-```python
-OPENAI_API_KEY = "your-api-key-here"
-DATA_PATH = "data/human-score.csv"
+4. Copy the example settings and add your OpenAI API key:
+```bash
+cp config_example.py config.py
 ```
 
-5. Ensure your dataset is in the data directory, following the expected format.
+5. Put your dataset in the `data` folder as `human-score.csv`, with these columns:
+   - `title`, `description`: the course
+   - `z1` to `z10`: learning objectives
+   - `z1_score` to `z10_score`: human scores from 1 to 5
 
 ## Usage
 
@@ -129,9 +131,6 @@ The project evaluates each technique using multiple metrics:
 - **Agreement (κ)**: Cohen's Kappa - How well the model agrees with humans beyond chance
 - **Consistency (α)**: Krippendorff's Alpha - How reliably the model follows human scoring patterns
 - **Correlation (ICC)**: Intraclass Correlation - How closely model scores align with human scores
-<!-- - **Off-by-One Accuracy**: How often the model is within ±1 of the human score
-- **Mean Absolute Error (MAE)**: Average absolute difference between human and model scores
-- **Root Mean Square Error (RMSE)**: Root mean square difference between human and model scores-->
 
 ### Output
 The program generates:
@@ -163,20 +162,3 @@ The project requires the following packages:
 - A minimum of 10 examples is required for statistically valid results
 - Ensure you have a valid OpenAI API key with sufficient credits
 - The default model used is gpt-3.5-turbo-0125, but you can configure other models in the code
-
-<!-- ## References
-- Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., Le, Q. V., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. Advances in Neural Information Processing Systems.
-- Diao, S., Wang, P., Lin, Y., & Zhang, T. (2023). Active prompting with chain-of-thought for large language models. arXiv preprint arXiv:2302.12246.
-- Deng, Y., Zhang, W., Chen, Z., & Gu, Q. (2023). Rephrase and respond: Let large language models ask better questions for themselves. arXiv preprint arXiv:2311.04205.```-->
-
-<!-- ## Citation
-If you use this code in your research, please cite:
-
-```
-@software{course_alignment_evaluation,
-  author = {Your Name},
-  title = {Course Learning Objective Alignment Evaluation},
-  url = {https://github.com/YOUR_USERNAME/course-alignment-evaluation},
-  year = {2025},
-}
-```-->
