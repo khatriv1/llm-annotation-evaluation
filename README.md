@@ -2,6 +2,18 @@
 
 Code for testing how well LLMs label text when the prompt changes. Each folder is one annotation task. Every task compares LLM labels with human expert labels under the same set of prompting techniques.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A[Text to label] --> B[Prompting technique]
+    R[Rubric and examples] --> B
+    B --> C[LLM label]
+    H[Human expert label] --> D[Compare]
+    C --> D
+    D --> E[Agreement metrics per technique]
+```
+
 ## Tasks
 
 | Folder | Task | Labels |
@@ -39,6 +51,14 @@ pip install -r requirements.txt
 ```
 
 Then follow the README in that folder. The code calls the OpenAI API, so an API key is needed. The datasets are not included in this repository.
+
+## Related paper
+
+Bloom's Taxonomy and MathDial are also two of the four annotation tasks studied in:
+
+Xu, Z., Khatri, V., Dai, Y., Liu, X., Li, S., Zhang, X., & Yu, R. (2026). Enhancing LLM-Based Data Annotation with Error Decomposition. LAK 2026. [Paper](https://doi.org/10.1145/3785022.3785070)
+
+The data and code for that paper are in the AEQUITAS Lab repository: https://github.com/AEQUITAS-Lab/Data-Annotation-LAK-2026
 
 ## History
 
