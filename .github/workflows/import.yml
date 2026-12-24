@@ -1,0 +1,39 @@
+name: import
+on:
+  push:
+    paths:
+      - .github/workflows/import.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Import the four projects with their history
+        run: |
+          set -euo pipefail
+          git config user.name "Vedant Khatri"
+          git config user.email "157870904+khatriv1@users.noreply.github.com"
+          add() {
+            git remote add "$1" "https://github.com/khatriv1/$2.git"
+            git fetch -q "$1" "$3"
+            git merge -s ours --no-commit --allow-unrelated-histories "$1/$3"
+            git read-tree --prefix="$1/" -u "$1/$3"
+            git commit -q -m "Add $1 (from $2, history kept)"
+            git remote remove "$1"
+          }
+          add course_alignment course-alignment-evaluation master
+          add bloom_taxonomy bloom_taxonomy_evaluation main
+          add go_emotions go_emotion_evaluation main
+          add mathdial mathdial_evaluation main
+          mv _staged_README_bloom_taxonomy.md bloom_taxonomy/README.md
+          mv _staged_README_course_alignment.md course_alignment/README.md
+          mv _staged_README_sight.md course_alignment/sight_alignment_evaluation/README.md
+          mv _staged_README_go_emotions.md go_emotions/README.md
+          mv _staged_README_mathdial.md mathdial/README.md
+          git add -A
+          git commit -q -m "Update setup steps in the READMEs for the combined repository"
+          git push origin HEAD:main
