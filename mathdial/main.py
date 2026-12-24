@@ -246,7 +246,7 @@ if __name__ == "__main__":
     print("\nEvaluation Options:")
     print("This will evaluate different prompting strategies for teacher move classification.")
     
-    limit_input = input("\nEnter number of conversations to evaluate (press Enter for all 287): ")
+    limit_input = input("\nEnter number of conversations to evaluate (press Enter for all): ")
     
     if limit_input.strip():
         try:

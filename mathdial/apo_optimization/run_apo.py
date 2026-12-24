@@ -69,7 +69,6 @@ def run_automated_mathdial_rubric_apo():
     print("="*70)
     print(f"Started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"Model: {MODEL_NAME}")
-    print(f"API Key: {OPENAI_API_KEY[:20]}...{OPENAI_API_KEY[-10:]}")
     print(f"APO Training Data: ../data/apo_training_100.csv")
     print(f"Active Pool: {ACTIVE_POOL_PATH}")
     print("="*70)
@@ -85,7 +84,7 @@ def run_automated_mathdial_rubric_apo():
     
     print("\nMATHDIAL RUBRIC APO CONFIGURATION:")
     print(f"Data: Using apo_training_100.csv for optimization")
-    print(f"      (holdout_150.csv saved for final testing after APO)")
+    print(f"      (hold_out150.csv saved for final testing after APO)")
     print(f"Evaluation Sample Sizes: {EVALUATION_SAMPLE_SIZES} conversations")
     print(f"  (Targeting ~10/20/50 utterances to match other datasets)")
     print(f"Techniques (all at baseline): {len(TECHNIQUES)} ({', '.join(TECHNIQUES)})")
@@ -276,7 +275,7 @@ def run_automated_mathdial_rubric_apo():
     print("\nNEXT STEPS:")
     print("1. Review the JSON files to see all 5 rubric variations")
     print("2. Check which rubric performed best for each technique")
-    print("3. Test the best rubric on holdout_150.csv samples")
+    print("3. Test the best rubric on hold_out150.csv samples")
     print("4. Compare improvement from baseline to optimized rubric")
 
 def generate_mathdial_rubric_report(output_data: dict, eval_size: int, actual_utterances: int) -> str:
@@ -327,7 +326,7 @@ def show_mathdial_rubric_apo_demo():
     print("1. DATA USED:")
     print("   - APO optimization: apo_training_100.csv")
     print("   - Active pool: active_prompting_pool_20.csv")
-    print("   - Holdout: holdout_150.csv (NOT used during APO)\n")
+    print("   - Holdout: hold_out150.csv (NOT used during APO)\n")
     
     print("2. SAMPLING STRATEGY:")
     print("   - Run 1: 2 conversations (~10 utterances)")
