@@ -1,0 +1,77 @@
+# Sensitive data
+config.py
+.env
+*.key
+
+# Data files
+data/*.csv
+data/*.xlsx
+
+# Results
+results/
+*.png
+*.csv
+
+# Python
+**pycache**/
+*.py[cod]
+*$py.class
+.Python
+venv/
+ENV/
+debug_check.py
+test_single.py
+MathDial_Debug_Analyzer.py
+analyze_csv_structure.py
+complete_test.py
+test_conversation_parsing.py
+output_baseline_GPT3.5_Final.txt
+output_baseline_GPT3.5.txt
+debug_llm_inspection.py
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# ===== ADD THESE NEW LINES =====
+
+# Text output files from experiments
+*.txt
+*.log
+*.out
+
+# JSON output files
+*.json
+
+# DSPy cache directories
+.dspy_cache/
+dspy_cache/
+*.dspy
+.dspy*
+.cache/
+
+# LiteLLM cache
+.litellm/
+~/.cache/litellm/
+
+# Experiment outputs
+mathdial_gpt5_output*.txt
+dspy_output*.txt
+*_output.txt
+*_results.txt
+matial_gpt5_output.txt
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+CORRECT
+create_clean_apo.py
+test.py
