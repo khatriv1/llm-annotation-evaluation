@@ -161,8 +161,8 @@ Traditional prompting techniques for classification using predefined rubrics.
 
 ```bash
 # Clone repository
-git clone https://github.com/khatriv1/mathdial_evaluation.git
-cd mathdial_evaluation
+git clone https://github.com/khatriv1/llm-annotation-evaluation.git
+cd llm-annotation-evaluation/mathdial
 
 # Create virtual environment
 python -m venv venv

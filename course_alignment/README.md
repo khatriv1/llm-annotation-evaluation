@@ -74,8 +74,8 @@ For detailed information about the SIGHT evaluation, see the [SIGHT README](./si
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/khatriv1/course-alignment-evaluation.git
-cd course-alignment-evaluation
+git clone https://github.com/khatriv1/llm-annotation-evaluation.git
+cd llm-annotation-evaluation/course_alignment
 ```
 
 2. Create and activate a virtual environment (recommended):

@@ -71,8 +71,8 @@ bloom_taxonomy_evaluation/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/khatriv1/bloom_taxonomy_evaluation.git
-cd bloom_taxonomy_evaluation
+git clone https://github.com/khatriv1/llm-annotation-evaluation.git
+cd llm-annotation-evaluation/bloom_taxonomy
 ```
 
 2. Create and activate a virtual environment:

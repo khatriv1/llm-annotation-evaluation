@@ -69,8 +69,8 @@ goemotions_evaluation/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/khatriv1/go_emotion_evaluation.git
-cd go_emotion_evaluation
+git clone https://github.com/khatriv1/llm-annotation-evaluation.git
+cd llm-annotation-evaluation/go_emotions
 ```
 
 2. Create and activate a virtual environment:
