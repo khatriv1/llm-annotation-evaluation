@@ -72,7 +72,7 @@ bloom_taxonomy_evaluation/
 1. Clone the repository:
 ```bash
 git clone https://github.com/khatriv1/bloom_taxonomy_evaluation.git
-cd bloom-taxonomy-evaluation
+cd bloom_taxonomy_evaluation
 ```
 
 2. Create and activate a virtual environment:
@@ -86,7 +86,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-4. Configure your settings in `config.py`:
+4. Copy `config_example.py` to `config.py` and set your values:
 ```python
 DATA_PATH = "data/sample_full.csv"
 OPENAI_API_KEY = "your-openai-api-key-here"
