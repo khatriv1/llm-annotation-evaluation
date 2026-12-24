@@ -1,5 +1,5 @@
 # Example configuration file
-# Rename to config.py and update with your values
+# Copy this file to config.py and update it with your values
 
 # OpenAI API Configuration
 OPENAI_API_KEY = "your-api-key-here"  # Replace with your API key

@@ -1,6 +1,6 @@
 """
 GoEmotions Evaluation Configuration Example
-Rename this file to config.py and update with your actual values
+Copy this file to config.py and update it with your values
 """
 
 import os
@@ -8,12 +8,13 @@ from pathlib import Path
 
 # API Configuration - NEVER commit real API keys to GitHub
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "openai-api-key-here")  # Set as environment variable
-OPENAI_MODEL = "gpt-3.5-turbo"
+MODEL_ID = "gpt-3.5-turbo-0125"
 OPENAI_MAX_TOKENS = 1000
 OPENAI_TEMPERATURE = 0.0  # Deterministic for evaluation
 
 # Data Configuration
 DATA_PATH = "data/goemotions_1.csv"
+ACTIVE_POOL_PATH = "data/active_prompting_pool_90.csv"  # Examples for active prompting
 RESULTS_BASE_DIR = "results"
 
 # GoEmotions Dataset Configuration - Complete list of 28 emotions
@@ -72,7 +73,7 @@ MIN_COMMENTS_FOR_EVALUATION = 10
 DEFAULT_SAMPLE_SIZE = 100
 RANDOM_SEED = 42
 
-# Processing Configuration - Added missing values for  prompting files
+# Processing Configuration
 BATCH_SIZE = 10
 MAX_RETRIES = 3
 RETRY_DELAY = 1.0  # seconds
